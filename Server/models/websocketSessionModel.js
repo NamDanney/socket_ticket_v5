@@ -33,6 +33,15 @@ const WebsocketSession = {
     `;
     const [rows] = await db.query(sql);
     return rows;
+  },
+
+  forceLogoutSessions: async (sessions, io) => {
+    for (const sess of sessions) {
+      if (io) {
+        io.to(sess.socket_id).emit('force_logout');
+      }
+      await WebsocketSession.deactivate(sess.session_id);
+    }
   }
 };
 

@@ -226,7 +226,7 @@ const AdminDashboard = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {activities.map(log => (
+                    {activities.slice(0, 10).map(log => (
                       <tr key={log.log_id}>
                         <td>{new Date(log.created_at).toLocaleString()}</td>
                         <td>{log.full_name} ({log.username})</td>

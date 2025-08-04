@@ -1,54 +1,37 @@
 import React, { useEffect, useState, useContext, useCallback } from 'react';
 import AuthContext from '../../context/AuthContext';
-import SocketContext from '../../context/SocketContext';
-import axios from 'axios';
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import '../../styles/AdminPages.css';
 
-const API_SESSIONS = 'http://localhost:5001/api/websocket-sessions';
+const API_ACTIVITIES = 'http://localhost:5001/api/reports/recent-activities';
 
 const WebsocketSessionPage = () => {
   const { token, user } = useContext(AuthContext);
-  const { socket } = useContext(SocketContext);
-  const [sessions, setSessions] = useState([]);
+  const [activities, setActivities] = useState([]);
   const [message, setMessage] = useState('');
 
-  const fetchSessions = useCallback(() => {
-    if (token) {
-      axios.get(API_SESSIONS, { headers: { Authorization: `Bearer ${token}` } })
-        .then(res => setSessions(res.data))
-        .catch(err => console.error("Lỗi khi tải phiên WebSocket:", err));
+  const fetchActivities = useCallback(async () => {
+    try {
+      const res = await fetch(API_ACTIVITIES, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      setActivities(data);
+    } catch (err) {
+      setMessage('Lỗi khi tải hoạt động gần đây');
     }
   }, [token]);
 
   useEffect(() => {
-    fetchSessions();
-    const interval = setInterval(fetchSessions, 10000); // cập nhật mỗi 10s
+    if (token) {
+      fetchActivities();
+    }
+    // Tự động reload mỗi 10s
+    const interval = setInterval(() => {
+      if (token) fetchActivities();
+    }, 10000);
     return () => clearInterval(interval);
-  }, [fetchSessions]);
-
-  useEffect(() => {
-    if (socket) {
-      const handleSessionsUpdated = () => {
-        fetchSessions();
-      };
-      socket.on('websocket_sessions_updated', handleSessionsUpdated);
-      return () => socket.off('websocket_sessions_updated', handleSessionsUpdated);
-    }
-  }, [socket, fetchSessions]);
-
-  const handleForceLogout = async (userId) => {
-    if (!window.confirm(`Bạn chắc chắn muốn đăng xuất người dùng ID: ${userId}?`)) return;
-    try {
-      await axios.post(`${API_SESSIONS}/force-logout/${userId}`, {}, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      setMessage(`Đã gửi yêu cầu đăng xuất cho người dùng ID: ${userId}`);
-      fetchSessions(); // Tải lại danh sách
-    } catch (err) {
-      setMessage('Lỗi khi đăng xuất từ xa');
-    }
-  };
+  }, [token, fetchActivities]);
 
   return (
     <div className="d-flex flex-column flex-md-row admin-page-container" style={{ minHeight: '100vh' }}>
@@ -57,7 +40,7 @@ const WebsocketSessionPage = () => {
         <main className="container-fluid py-4">
           <div className="card admin-content-card">
             <div className="admin-card-header">
-              <h4 className="card-title mb-0">Quản lý Phiên Kết Nối (WebSocket)</h4>
+              <h4 className="card-title mb-0">Hoạt động gần đây của hệ thống</h4>
             </div>
             <div className="admin-card-body">
               {message && <div className="alert alert-info">{message}</div>}
@@ -65,32 +48,24 @@ const WebsocketSessionPage = () => {
                 <table className="table table-hover align-middle admin-table">
                   <thead>
                     <tr>
-                      <th>User</th>
-                      <th>Email</th>
-                      <th>Socket ID</th>
-                      <th>Thời gian kết nối</th>
-                      <th>Hoạt động gần nhất</th>
+                      <th>Thời gian</th>
+                      <th>Người dùng</th>
                       <th>Hành động</th>
+                      <th>Mô tả</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {sessions.map(s => (
-                      <tr key={s.session_id}>
-                        <td>{s.full_name}</td>
-                        <td>{s.email}</td>
-                        <td>{s.socket_id}</td>
-                        <td>{new Date(s.connected_at).toLocaleString()}</td>
-                        <td>{new Date(s.last_activity).toLocaleString()}</td>
-                        <td>
-                          <button className="btn btn-sm btn-danger" onClick={() => handleForceLogout(s.user_id)}>
-                            <i className="bi bi-box-arrow-right me-1"></i> Đăng xuất
-                          </button>
-                        </td>
+                    {activities.map(log => (
+                      <tr key={log.log_id}>
+                        <td>{new Date(log.created_at).toLocaleString()}</td>
+                        <td>{log.full_name} ({log.username})</td>
+                        <td><span className="badge bg-info">{log.action}</span></td>
+                        <td>{log.description}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-                {sessions.length === 0 && <div className="text-center p-3">Không có phiên hoạt động.</div>}
+                {activities.length === 0 && <div className="text-center p-3">Không có hoạt động nào gần đây.</div>}
               </div>
             </div>
           </div>

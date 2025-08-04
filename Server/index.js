@@ -19,6 +19,7 @@ const faqRoutes = require('./routes/faqRoutes');
 const onlineStatusRoutes = require('./routes/onlineStatusRoutes');
 const WebsocketSession = require('./models/websocketSessionModel');
 const UserOnlineStatus = require('./models/userOnlineStatusModel');
+const slaPolicyRoutes = require('./routes/slaPolicyRoutes');
 const path = require('path');
 const { startSlaCheckJob } = require('./services/slaChecker');
 
@@ -100,7 +101,7 @@ app.use('/api/websocket-sessions', websocketSessionRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/faqs', faqRoutes);
 app.use('/api/online-status', onlineStatusRoutes);
-
+app.use('/api/sla-policies', slaPolicyRoutes);
 // Khởi động tác vụ kiểm tra SLA
 startSlaCheckJob();
 

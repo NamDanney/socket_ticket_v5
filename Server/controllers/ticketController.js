@@ -70,10 +70,42 @@ exports.updateTicketStatus = async (req, res) => {
 
     // Phát sự kiện real-time
     const io = req.app.get('socketio');
-    // Gửi đến phòng ticket cụ thể để cập nhật trang chi tiết
     io.to(`ticket_${id}`).emit('ticket_status_updated', updatedTicketForDetail);
-    // Gửi đến tất cả mọi người để cập nhật dashboard
     io.emit('ticket_list_updated', updatedTicketForDashboard);
+
+    // Tạo thông báo cho customer và kỹ thuật viên (giữ trạng thái chưa đọc)
+    const customerId = updatedTicketForDetail.customer_user_id;
+    const technicianId = updatedTicketForDetail.technician_user_id;
+    const statusName = updatedTicketForDetail.status_name;
+    const ticketNumber = updatedTicketForDetail.ticket_number;
+
+    // Thông báo cho customer
+    if (customerId && req.user.id !== customerId) {
+      const notification = {
+        user_id: customerId,
+        ticket_id: id,
+        type: 'ticket_status_changed',
+        title: 'Trạng thái ticket đã thay đổi',
+        message: `Trạng thái ticket #${ticketNumber} đã được cập nhật thành "${statusName}".`
+      };
+      const notificationId = await Notification.create(notification);
+      const createdNotification = await Notification.getById(notificationId);
+      io.to(`user_${customerId}`).emit('new_notification', createdNotification);
+    }
+
+    // Thông báo cho kỹ thuật viên
+    if (technicianId && req.user.id !== technicianId) {
+      const notification = {
+        user_id: technicianId,
+        ticket_id: id,
+        type: 'ticket_status_changed',
+        title: 'Trạng thái ticket đã thay đổi',
+        message: `Trạng thái ticket #${ticketNumber} đã được cập nhật thành "${statusName}".`
+      };
+      const notificationId = await Notification.create(notification);
+      const createdNotification = await Notification.getById(notificationId);
+      io.to(`user_${technicianId}`).emit('new_notification', createdNotification);
+    }
 
     res.json({ message: 'Cập nhật trạng thái thành công.' });
   } catch (error) {

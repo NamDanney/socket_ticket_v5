@@ -21,7 +21,7 @@ const LoginPage = () => {
       // SỬA LOGIC CHUYỂN HƯỚNG
       console.log('Frontend - user role:', userData.user.role);
       if (userData.user.role === 'Admin' || userData.user.role === 'Manager') {
-        navigate('/admin/dashboard'); // Admin vào trang dashboard quản trị
+        navigate('/'); // Admin vào trang dashboard quản trị
       } else {
         navigate('/'); // Các vai trò khác vào trang dashboard chính
       }

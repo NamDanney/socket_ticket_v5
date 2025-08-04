@@ -22,6 +22,7 @@ import CustomerManagementPage from './pages/admin/CustomerManagementPage';
 import FaqManagementPage from './pages/admin/FaqManagementPage'; // Thêm dòng này
 import FaqPage from './pages/FaqPage'; // Thêm dòng này
 import NotificationPage from './pages/NotificationPage'; // <-- THÊM DÒNG NÀY
+import SlaPolicyPage from './pages/admin/SlaPolicyPage';
 import './styles/App.css';
 
 // Component mới để quản lý layout
@@ -29,7 +30,7 @@ const AppLayout = () => {
   const location = useLocation();
   const hideLayoutOn = ['/login', '/register', '/forgot-password'];
   // Sửa: Không hiển thị layout chung cho các trang admin
-  const shouldShowLayout = !hideLayoutOn.includes(location.pathname) && !location.pathname.startsWith('/admin');
+  const shouldShowLayout = !hideLayoutOn.includes(location.pathname) ;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
@@ -63,6 +64,7 @@ const AppLayout = () => {
             <Route path="/admin/websocket-sessions" element={<WebsocketSessionPage />} />
             <Route path="/admin/customer" element={<CustomerManagementPage />} />
             <Route path="/admin/faq" element={<FaqManagementPage />} /> {/* Thêm dòng này */}
+            <Route path="/admin/sla-policy" element={<SlaPolicyPage />} /> 
           </Route>
         </Routes>
       </div>
