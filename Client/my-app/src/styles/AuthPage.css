@@ -1,0 +1,127 @@
+:root {
+  --auth-bg-color-start: #f8f9fa;
+  --auth-bg-color-end: #e9ecef;
+  --auth-card-shadow: 0 1rem 3rem rgba(0, 0, 0, .175);
+  /* Bảng màu Xanh Teal/Emerald độc đáo và chuyên nghiệp */
+  --auth-primary-gradient-start: #00695C; /* Xanh mòng két đậm */
+  --auth-primary-gradient-end: #00BFA5;   /* Xanh ngọc sáng */
+  --auth-primary-focus-color: #00897B;   /* Màu nhấn khi focus */
+}
+
+.auth-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: radial-gradient(circle, var(--auth-bg-color-start), var(--auth-bg-color-end));
+}
+
+.auth-card {
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 1rem;
+  box-shadow: var(--auth-card-shadow);
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.auth-header {
+  padding: 2rem 2rem 1.5rem 2rem;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.auth-icon {
+  font-size: 3rem;
+  /* Áp dụng gradient cho icon */
+  background: linear-gradient(45deg, var(--auth-primary-gradient-start), var(--auth-primary-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-emphasis-color: transparent;
+}
+
+.auth-card .card-body {
+  padding: 2rem;
+}
+
+.form-control-lg {
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus {
+  border-color: var(--auth-primary-focus-color);
+  box-shadow: 0 0 0 0.25rem rgba(0, 137, 123, 0.25);
+}
+
+.btn-primary {
+  padding: 0.8rem;
+  transition: all 0.4s ease-in-out;
+  /* Áp dụng gradient cho nút */
+  background-image: linear-gradient(45deg, var(--auth-primary-gradient-start), var(--auth-primary-gradient-end));
+  background-size: 200% auto;
+  border: none;
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  /* Hiệu ứng chuyển màu khi hover */
+  background-position: right center;
+}
+
+/* Thêm các style mới cho ô mật khẩu */
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-toggle-icon {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #6c757d;
+}
+
+/* Style mới để đồng bộ màu cho các link */
+.auth-link {
+  color: var(--auth-primary-gradient-start); /* Dùng màu xanh đậm cho dễ đọc */
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.auth-link:hover {
+  color: var(--auth-primary-gradient-end); /* Chuyển sang màu sáng hơn khi hover */
+  text-decoration: underline;
+}
+
+/* Style mới cho ô nhập OTP */
+.otp-input {
+  letter-spacing: 0.5em;
+  text-align: center;
+}
+
+.otp-input::placeholder {
+  letter-spacing: normal;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .auth-wrapper {
+    padding: 1rem;
+  }
+  .auth-card .card-body, .auth-header {
+    padding: 1.5rem;
+  }
+  .auth-icon {
+    font-size: 2.5rem;
+  }
+}

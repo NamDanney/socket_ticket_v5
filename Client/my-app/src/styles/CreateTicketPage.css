@@ -1,0 +1,65 @@
+.create-ticket-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-color: #f8fafc;
+  min-height: calc(100vh - 150px); /* Đảm bảo form nằm giữa màn hình */
+}
+
+.ticket-form-card {
+  width: 100%;
+  max-width: 700px;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.ticket-form-header {
+  background: linear-gradient(45deg, var(--primary-color), var(--primary-hover-color));
+  color: white;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.ticket-form-header .icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.ticket-form-card .card-body {
+  padding: 2.5rem;
+}
+
+.ticket-form-card .form-label {
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.ticket-form-card .form-control,
+.ticket-form-card .form-select {
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  transition: all 0.2s ease-in-out;
+}
+
+.ticket-form-card .form-control:focus,
+.ticket-form-card .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(0, 105, 92, 0.2);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

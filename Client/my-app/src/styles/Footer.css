@@ -1,0 +1,119 @@
+.footer-simple {
+  background-color: #f8f9fa; /* Nền sáng để đồng bộ với trang */
+  border-top: 1px solid #dee2e6;
+  padding: 1.5rem 0;
+  color: #6c757d;
+  margin-top: auto; /* Quan trọng: Đẩy footer xuống dưới cùng */
+  flex-shrink: 0; /* Ngăn footer bị co lại */
+}
+
+.footer-simple-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Cho phép xuống dòng trên màn hình nhỏ */
+  gap: 1rem;
+}
+
+.footer-copyright p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.footer-copyright small {
+  font-size: 0.8rem;
+}
+
+.footer-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-icon-simple {
+  font-size: 1.25rem;
+  color: #6c757d;
+  transition: all 0.3s ease;
+}
+
+.social-icon-simple:hover {
+  color: var(--primary-color); /* Sử dụng màu xanh chủ đạo khi hover */
+  transform: translateY(-3px);
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 768px) {
+  .footer-simple-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.footer-custom {
+  background-color: #212529; /* Màu nền đen mờ */
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: auto; /* Đảm bảo footer luôn ở dưới cùng */
+}
+
+.footer-heading {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1rem;
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #fff;
+  padding-left: 5px;
+}
+
+.social-icon {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  background-color: var(--primary-color); /* Sử dụng màu xanh chủ đạo khi hover */
+  transform: translateY(-3px);
+}
+
+.footer-custom .input-group .form-control {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+}
+
+.footer-custom .input-group .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-custom .input-group .form-control:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+  color: #fff;
+}
+
+.footer-bottom {
+  background-color: #1a1d20; /* Màu nền đậm hơn cho phần copyright */
+  padding: 1rem 0;
+  font-size: 0.85rem;
+}

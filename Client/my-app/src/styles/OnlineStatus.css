@@ -1,0 +1,102 @@
+.online-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-indicator {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-dot {
+  border-radius: 50%;
+  position: relative;
+}
+
+/* Small size (default) */
+.online-status.small .status-dot {
+  width: 8px;
+  height: 8px;
+}
+
+/* Medium size */
+.online-status.medium .status-dot {
+  width: 12px;
+  height: 12px;
+}
+
+/* Large size */
+.online-status.large .status-dot {
+  width: 16px;
+  height: 16px;
+}
+
+/* Online status */
+.status-indicator.online .status-dot {
+  background-color: #4CAF50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.3);
+}
+
+.status-indicator.online .status-dot::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  background-color: #4CAF50;
+  animation: pulse 2s infinite;
+}
+
+/* Offline status */
+.status-indicator.offline .status-dot {
+  background-color: #9E9E9E;
+  box-shadow: 0 0 0 2px rgba(158, 158, 158, 0.3);
+}
+
+/* Status text */
+.status-text {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.online-text {
+  color: #4CAF50;
+}
+
+.offline-text {
+  color: #9E9E9E;
+}
+
+/* Pulse animation for online status */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .online-status.large .status-text {
+    font-size: 11px;
+  }
+  
+  .online-status.medium .status-dot,
+  .online-status.large .status-dot {
+    width: 10px;
+    height: 10px;
+  }
+}

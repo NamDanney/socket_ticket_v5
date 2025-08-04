@@ -1,0 +1,198 @@
+.admin-page-container {
+  background-color: #f8fafc; /* Nền xám nhạt */
+}
+
+.admin-content-card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.admin-card-header {
+  background-color: #fff;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.admin-card-header .card-title {
+  font-weight: 600;
+  color: #343a40;
+}
+
+.admin-card-body {
+  padding: 1.5rem;
+}
+
+.admin-search-input {
+  max-width: 350px;
+  border-radius: 9999px;
+  padding-left: 2.5rem;
+}
+
+.admin-search-wrapper {
+  position: relative;
+}
+
+.admin-search-wrapper .search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+.admin-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.admin-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #495057;
+  border-bottom-width: 1px;
+}
+
+.admin-table td, .admin-table th {
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #f1f3f5;
+}
+
+.admin-modal .modal-content {
+  border-radius: 0.75rem;
+  border: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.admin-modal .modal-header {
+  background-color: var(--primary-color);
+  color: white;
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+}
+
+.admin-modal .modal-header .btn-close {
+  filter: brightness(0) invert(1);
+}
+
+/* Trạng thái online */
+.online-status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.online-status-dot.online {
+  background-color: #28a745; /* Green */
+}
+
+.online-status-dot.offline {
+  background-color: #6c757d; /* Gray */
+}
+
+/* Tổng quan layout Dashboard */
+.admin-dashboard-main {
+  background: linear-gradient(135deg, #f4f7f6 60%, #e0f7fa 100%);
+  min-height: 100vh;
+  padding: 0;
+}
+
+.admin-dashboard-header {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #00695C;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+.admin-dashboard-cards {
+  margin-bottom: 2.5rem;
+}
+
+.admin-dashboard-card {
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+  background: #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+  transition: box-shadow 0.2s;
+}
+
+.admin-dashboard-card:hover {
+  box-shadow: 0 12px 32px rgba(0,105,92,0.12);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.admin-dashboard-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.admin-dashboard-card .stat {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #00695C;
+}
+
+.admin-dashboard-card .desc {
+  color: #6c757d;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.admin-dashboard-section-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #00695C;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.admin-dashboard-chart-card,
+.admin-dashboard-table {
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  background: #fff;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.admin-dashboard-table .table {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.admin-dashboard-table th {
+  background: #e0f7fa;
+  color: #00695C;
+  font-weight: 600;
+  border-bottom: 2px solid #b2dfdb;
+}
+
+.admin-dashboard-table td {
+  vertical-align: middle;
+}
+
+.admin-dashboard-table .badge {
+  font-size: 0.95rem;
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+}
+
+@media (max-width: 991px) {
+  .admin-dashboard-cards .col-md-3,
+  .admin-dashboard-cards .col-lg-6,
+  .admin-dashboard-cards .col-lg-12 {
+    margin-bottom: 1.5rem;
+  }
+  .admin-dashboard-header {
+    font-size: 1.5rem;
+  }
+}
